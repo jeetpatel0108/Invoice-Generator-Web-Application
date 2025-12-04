@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Invoices</title>
+    <link rel="stylesheet" 
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+
+        <h2 class="text-center mb-4">📄 All Invoices</h2>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Company</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for inv in invoices %}
+                <tr>
+                    <td>{{ inv[0] }}</td>
+                    <td>{{ inv[1] }}</td>
+                    <td>{{ inv[2] }}</td>
+                    <td>{{ inv[3] }}</td>
+                    <td>{{ inv[4] }}</td>
+
+                    <td>
+                        <a href="/download/{{ inv[0] }}" class="btn btn-success btn-sm">
+                            Download
+                        </a>
+
+                        <a href="/download/{{ inv[0] }}" target="_blank" class="btn btn-primary btn-sm">
+                            View
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="text-center mt-4">
+            <a href="/create" class="btn btn-dark">Create New Invoice</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Created</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+
+
+    <style>
+        body {
+            background: #d9e7e8;
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            width: 45%;
+            margin: auto;
+            margin-top: 120px;
+            padding: 30px;
+            background: #e7f3f3;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 0px 10px #aaa;
+        }
+
+        h2 {
+            color: green;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        .btn2 {
+            background: #007bff;
+        }
+
+        .btn2:hover {
+            background: #0069d9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Invoice Created Successfully! 🎉</h2>
+
+    <p>Your Invoice ID is:</p>
+    <h3>#{{ invoice_id }}</h3>
+
+    <br>
+
+    <a href="/download/{{ invoice_id }}" class="btn">Download PDF</a><br><br><br>
+
+    <a href="/" class="btn btn2">Back to Home</a>
+
+</div>
+
+</body>
+</html>
